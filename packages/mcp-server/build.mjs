@@ -1,9 +1,13 @@
 import * as esbuild from 'esbuild';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const rootDir = dirname(fileURLToPath(import.meta.url));
 
 await esbuild.build({
-  entryPoints: ['src/index.ts'],
+  entryPoints: [resolve(rootDir, 'src/index.ts')],
   bundle: true,
-  outfile: 'dist/index.cjs',
+  outfile: resolve(rootDir, 'dist/index.cjs'),
   format: 'cjs',
   platform: 'node',
   target: 'node18',
