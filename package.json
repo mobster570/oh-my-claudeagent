@@ -2,6 +2,7 @@
   "name": "oh-my-claudeagent",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "workspaces": ["packages/*"],
   "scripts": {
     "build": "npm run build -w packages/shared && npm run build -w packages/mcp-server && npm run build -w packages/cli",

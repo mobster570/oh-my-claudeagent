@@ -11,19 +11,20 @@ const RENDER_SCRIPT = resolve(THIS_DIR, '../../packages/plugin/agent-templates/_
 const AGENTS_DIR = resolve(THIS_DIR, '../../packages/plugin/agents');
 
 describe('Agent Generation Integration', () => {
-  it('#then renders all 19 agents without errors', async () => {
+  it('#then renders all 20 agents without errors', async () => {
     const { stdout } = await execFileAsync('node', [RENDER_SCRIPT, '--all'], {
       timeout: 30000,
     });
-    expect(stdout).toContain('Done: 19 rendered, 0 failed');
+    expect(stdout).toContain('Done: 20 rendered, 0 failed');
   }, 30000);
 
-  it('#then all 19 agent .md files exist', () => {
+  it('#then all 20 agent .md files exist', () => {
     const expectedAgents = [
       'sisyphus', 'hephaestus', 'oracle', 'librarian', 'explore',
       'multimodal-looker', 'metis', 'momus', 'atlas', 'prometheus', 'sisyphus-junior',
       'visual-engineering', 'ultrabrain', 'deep', 'artistry',
       'quick', 'unspecified-low', 'unspecified-high', 'writing',
+      'test-agent',
     ];
 
     for (const agent of expectedAgents) {

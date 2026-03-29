@@ -74,27 +74,30 @@ describe('Plan Progress', () => {
     const planPath = resolve(testDir, 'test-plan.md');
     writeFileSync(planPath, '- [ ] Task 1\n- [x] Task 2\n- [ ] Task 3\n- [X] Task 4\n- [x] Task 5');
     const progress = getPlanProgress(planPath);
-    expect(progress.total).toBe(5);
-    expect(progress.completed).toBe(3);
-    expect(progress.isComplete).toBe(false);
+    expect(progress).not.toBeNull();
+    expect(progress!.total).toBe(5);
+    expect(progress!.completed).toBe(3);
+    expect(progress!.isComplete).toBe(false);
   });
 
   it('#then isComplete is true when all checked', () => {
     const planPath = resolve(testDir, 'test-plan.md');
     writeFileSync(planPath, '- [x] Task 1\n- [x] Task 2\n- [x] Task 3');
     const progress = getPlanProgress(planPath);
-    expect(progress.total).toBe(3);
-    expect(progress.completed).toBe(3);
-    expect(progress.isComplete).toBe(true);
+    expect(progress).not.toBeNull();
+    expect(progress!.total).toBe(3);
+    expect(progress!.completed).toBe(3);
+    expect(progress!.isComplete).toBe(true);
   });
 
   it('#then returns zero progress for empty plan', () => {
     const planPath = resolve(testDir, 'empty-plan.md');
     writeFileSync(planPath, '# No tasks here\nJust text.');
     const progress = getPlanProgress(planPath);
-    expect(progress.total).toBe(0);
-    expect(progress.completed).toBe(0);
-    expect(progress.isComplete).toBe(true);
+    expect(progress).not.toBeNull();
+    expect(progress!.total).toBe(0);
+    expect(progress!.completed).toBe(0);
+    expect(progress!.isComplete).toBe(true);
   });
 
   it('#then returns null for non-existent plan', () => {
