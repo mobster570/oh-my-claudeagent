@@ -1,1 +1,4 @@
-// Config module - implemented in T3
+export * from './schema.js';
+export * from './loader.js';
+export * from './merger.js';
+export * from './migration.js';
