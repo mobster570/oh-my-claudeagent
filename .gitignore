@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.js.map
+packages/plugin/agents/*.md
+packages/plugin/lib/
+.sisyphus/state/

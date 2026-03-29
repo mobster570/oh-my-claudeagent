@@ -1,0 +1,20 @@
+{
+  "name": "@oh-my-claudeagent/shared",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./config": "./dist/config/index.js",
+    "./boulder": "./dist/boulder/index.js"
+  },
+  "scripts": {
+    "build": "tsc --outDir dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1",
+    "zod": "^3.24.0"
+  }
+}
