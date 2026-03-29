@@ -6,7 +6,7 @@
  */
 
 import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pluginRoot = resolve(__dirname, '../..');
@@ -17,7 +17,7 @@ async function getBoulderMod() {
   if (_boulderMod) return _boulderMod;
   try {
     const boulderPath = resolve(pluginRoot, 'lib/shared/boulder/index.js');
-    _boulderMod = await import(boulderPath);
+    _boulderMod = await import(pathToFileURL(boulderPath).href);
     return _boulderMod;
   } catch (err) {
     process.stderr.write(`[oh-my-claudeagent] Failed to load boulder module: ${err.message}\n`);

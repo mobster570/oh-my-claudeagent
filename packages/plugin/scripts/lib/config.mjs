@@ -7,7 +7,7 @@
  */
 
 import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pluginRoot = resolve(__dirname, '../..');
@@ -19,7 +19,7 @@ async function getSharedConfig() {
   if (_config) return _config;
   try {
     const sharedConfigPath = resolve(pluginRoot, 'lib/shared/config/index.js');
-    const mod = await import(sharedConfigPath);
+    const mod = await import(pathToFileURL(sharedConfigPath).href);
     _config = mod;
     return mod;
   } catch (err) {
